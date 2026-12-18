@@ -1,6 +1,6 @@
 # 文档导航
 
-版本：v0.1（发现阶段草案） · 最后更新：2026-12-18
+版本：v0.2（M0 已确认） · 最后更新：2026-12-18
 
 ## 阅读顺序
 
@@ -28,8 +28,9 @@
 | [09 模拟访谈](discovery/09-simulated-interviews.md) | 第一轮角色扮演预演（非真实访谈）与局限 | Draft v0.1 |
 | [10 术语与参考资料](discovery/10-references-and-glossary.md) | 制造术语、公开来源 | Draft v0.1 |
 | [W1–W2 学习手册](learning/week-01-02.md) | 学习目标、阅读任务、练习与自测 | Draft v0.1 |
-| [W1–W2 评审签字表](reviews/week-01-02-signoff.md) | D-01～D-08 决策、意见与待关闭项 | 待评审 |
-| [W3–W4 技术风险验证](validation/README.md) | SP-01～SP-06 的小型实验、原始结果与限制 | Draft v0.1（spike 分支） |
+| [W1–W2 评审签字表](reviews/week-01-02-signoff.md) | D-01～D-08 决策、意见与待关闭项 | 已确认（M0 通过） |
+| [发现包 v0.2 变更记录](discovery/v0.2-change-record.md) | 确认口径、每周 20 小时与 Docker 说明 | Confirmed v0.2 |
+| [W3–W4 技术风险验证](validation/README.md) | SP-01～SP-06 的小型实验、原始结果与限制 | v0.1 |
 
 ## GitHub 任务板
 
