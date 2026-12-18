@@ -29,6 +29,7 @@
 | [10 术语与参考资料](discovery/10-references-and-glossary.md) | 制造术语、公开来源 | Draft v0.1 |
 | [W1–W2 学习手册](learning/week-01-02.md) | 学习目标、阅读任务、练习与自测 | Draft v0.1 |
 | [W1–W2 评审签字表](reviews/week-01-02-signoff.md) | D-01～D-08 决策、意见与待关闭项 | 待评审 |
+| [W3–W4 技术风险验证](validation/README.md) | SP-01～SP-06 的小型实验、原始结果与限制 | Draft v0.1（spike 分支） |
 
 ## GitHub 任务板
 

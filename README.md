@@ -56,6 +56,7 @@
 | 还不知道什么、下一步验证什么 | [假设与待确认清单](docs/discovery/08-open-questions-and-validation-plan.md) |
 | W1–W2 学习任务与自测 | [学习手册](docs/learning/week-01-02.md) |
 | 岗位 JD 怎么被逐项证明 | [JD 能力证据地图](docs/jd-evidence-map.md) |
+| W3 技术风险先验证了什么 | [技术验证记录（SP-01～SP-06）](docs/validation/README.md) |
 
 全部文档见 [docs/README.md](docs/README.md)。
 
