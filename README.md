@@ -2,7 +2,7 @@
 
 > 面向汽车总装车间的**线边缺料异常响应 Agent**。一个按 FDE（Forward Deployed Engineer，前线部署工程师）工作方式推进的开源实战案例：从模糊的现场问题，走到可验证、可部署、可复盘的 AI 应用。
 
-**状态：W1–W2 发现阶段 · 发现包 v0.1 待评审**
+**状态：M0 已确认（2026-12-18）· 进入 W3–W4 模拟数据与基线 · 技术预研见 [PR #9](https://github.com/panda-chef/andonpilot/pull/9)**
 启动日期：2026-12-18 · 许可证：MIT · 仓库：[panda-chef/andonpilot](https://github.com/panda-chef/andonpilot)
 
 ## 为什么做这个案例
@@ -32,7 +32,7 @@
   → 现场确认 → 关闭 → 反馈与评测用例沉淀
 ```
 
-**当前阶段只做了什么**：完成 W1–W2 发现包初稿，并请你以产品负责人身份评审。还没有实现业务代码，也没有真实客户访谈或真实数据。
+**当前阶段只做了什么**：完成 W1–W2 发现包，项目负责人已于 2026-12-18 确认 [D-01～D-08](docs/discovery/v0.2-change-record.md)（每周投入 20 小时）；W3–W4 技术风险预研已完成，正在推进模拟系统与合成数据。尚未开始正式业务实现，也没有真实客户访谈或真实数据。
 
 ## 范围与底线（v0.1，待评审）
 
@@ -56,6 +56,7 @@
 | 还不知道什么、下一步验证什么 | [假设与待确认清单](docs/discovery/08-open-questions-and-validation-plan.md) |
 | W1–W2 学习任务与自测 | [学习手册](docs/learning/week-01-02.md) |
 | 岗位 JD 怎么被逐项证明 | [JD 能力证据地图](docs/jd-evidence-map.md) |
+| W3 技术风险先验证了什么 | [技术验证记录（SP-01～SP-06）](docs/validation/README.md) |
 
 全部文档见 [docs/README.md](docs/README.md)。
 
@@ -80,7 +81,7 @@
 
 时间按从 2026-12-18 起算的 12 周排布；默认投入约 8–12 小时/周，可随你的实际时间调整。详见 [路线图](docs/roadmap.md)。
 
-## 初始技术基线（W3 评审，未开始实现）
+## 初始技术基线（技术预研已验证关键风险，正式实现未开始）
 
 Python 3.12 · FastAPI · Pydantic v2 · LangGraph · PostgreSQL（Docker / SQLite 开发备选）· 推荐 Redis（W8 起）· React + TypeScript + Vite · pytest · DeepSeek API（默认 `deepseek-flash`，按任务选 `deepseek-v4-pro`；测试使用 fake LLM）。
 系统集成全部经过显式的适配层/模拟服务，**不直接写生产库**；密钥只放本地未跟踪 `.env`。

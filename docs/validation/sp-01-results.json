@@ -1,0 +1,907 @@
+{
+  "summary": {
+    "run_at": "2026-12-18T16:17:18+08:00",
+    "model": "deepseek-flash",
+    "warmup": 1,
+    "n_measured": 20,
+    "schema_valid": 20,
+    "schema_valid_rate": 1.0,
+    "threshold_p95_ms": 5000,
+    "total_latency": {
+      "p50_ms": 1424.5,
+      "p95_ms": 2035.8,
+      "mean_ms": 1472.4,
+      "max_ms": 2354.6
+    },
+    "schema_valid_total_latency": {
+      "p50_ms": 1424.5,
+      "p95_ms": 2035.8,
+      "mean_ms": 1472.4,
+      "max_ms": 2354.6
+    },
+    "sources_wall": {
+      "p50_ms": 85.0,
+      "p95_ms": 86.7,
+      "mean_ms": 85.9,
+      "max_ms": 101.0
+    },
+    "llm": {
+      "p50_ms": 1339.9,
+      "p95_ms": 1934.5,
+      "mean_ms": 1386.3,
+      "max_ms": 2268.6
+    },
+    "p95_criterion_met_all_runs": true,
+    "source_delays_configured_ms": {
+      "/mes/station-status": 80,
+      "/les/line-side-stock": 20,
+      "/wms/stock": 60,
+      "/tms/shipment": 80,
+      "/erp/bom-and-parameters": 40
+    },
+    "note": "本地回环 mock、固定延迟、单日单机；不是客户生产网络或 SLA 证据。"
+  },
+  "samples": [
+    {
+      "iteration": 1,
+      "source_wall_ms": 85.3,
+      "source_sum_ms": 295.9,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.8,
+        "/les/line-side-stock": 23.5,
+        "/mes/station-status": 83.0,
+        "/tms/shipment": 82.9,
+        "/wms/stock": 63.7
+      },
+      "llm_ms": 1298.0,
+      "total_ms": 1383.5,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 需求量为 1200 件，线边可用量为 120 件；扣除可分配的仓库库存后，净缺口为 700 件。另有 300 件处于在途状态，预计 2026-12-18T10:15:00+08:00 到达，但尚未确认到货。质量状态为已放行。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 需求量为 1200 件，线边可用量为 120 件；扣除可分配的仓库库存后，净缺口为 700 件。另有 300 件处于在途状态，预计 2026-12-18T10:15:00+08:00 到达，但尚未确认到货。质量状态为已放行。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 288,
+        "total_tokens": 642,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 122
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 2,
+      "source_wall_ms": 84.5,
+      "source_sum_ms": 307.9,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 56.4,
+        "/les/line-side-stock": 23.1,
+        "/mes/station-status": 82.3,
+        "/tms/shipment": 82.7,
+        "/wms/stock": 63.4
+      },
+      "llm_ms": 820.1,
+      "total_ms": 904.8,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓库可分配 380 件，净缺口 700 件。另有在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，但该 ETA 并非实时承诺且运输单未确认到货，因此缺口缓解不确定。质量状态为 released，BOM 版本 BOM-3.2。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓库可分配 380 件，净缺口 700 件。另有在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，但该 ETA 并非实时承诺且运输单未确认到货，因此缺口缓解不确定。质量状态为 released，BOM 版本 BOM-3.2。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 186,
+        "total_tokens": 540,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 3,
+      "source_wall_ms": 85.7,
+      "source_sum_ms": 296.1,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.7,
+        "/les/line-side-stock": 23.8,
+        "/mes/station-status": 82.6,
+        "/tms/shipment": 83.4,
+        "/wms/stock": 63.7
+      },
+      "llm_ms": 917.1,
+      "total_ms": 1003.0,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓内可分配 380 件，净缺口 700 件；质量状态为 released，BOM 版本 BOM-3.2。另有在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，但运输单未确认到货且 ETA 来源已 10 分钟未更新。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓内可分配 380 件，净缺口 700 件；质量状态为 released，BOM 版本 BOM-3.2。另有在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，但运输单未确认到货且 ETA 来源已 10 分钟未更新。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 245,
+        "total_tokens": 599,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 59
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 4,
+      "source_wall_ms": 84.6,
+      "source_sum_ms": 293.2,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.5,
+        "/les/line-side-stock": 22.8,
+        "/mes/station-status": 82.4,
+        "/tms/shipment": 82.5,
+        "/wms/stock": 63.0
+      },
+      "llm_ms": 1597.7,
+      "total_ms": 1682.5,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 线边可用 120 件，净缺口 700 件；在途 300 件预计 2026-12-18T10:15:00+08:00 到达但未确认到货，且 ETA 来源已 10 分钟未更新，存在供应不确定性。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 线边可用 120 件，净缺口 700 件；在途 300 件预计 2026-12-18T10:15:00+08:00 到达但未确认到货，且 ETA 来源已 10 分钟未更新，存在供应不确定性。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 301,
+        "total_tokens": 655,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 5,
+      "source_wall_ms": 84.1,
+      "source_sum_ms": 292.9,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.4,
+        "/les/line-side-stock": 22.6,
+        "/mes/station-status": 82.5,
+        "/tms/shipment": 82.6,
+        "/wms/stock": 62.7
+      },
+      "llm_ms": 881.2,
+      "total_ms": 965.5,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001（单位：件）的需求量为 1200，其中线边可用 120，仓库可分配 380，净缺口 700。另有在途 300，ETA 为 2026-12-18T10:15:00+08:00；即使该批在途全部可用，仍不足以覆盖净缺口。质量状态为 released，BOM 版本为 BOM-3.2。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 对物料 MAT-001（单位：件）的需求量为 1200，其中线边可用 120，仓库可分配 380，净缺口 700。另有在途 300，ETA 为 2026-12-18T10:15:00+08:00；即使该批在途全部可用，仍不足以覆盖净缺口。质量状态为 released，BOM 版本为 BOM-3.2。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 176,
+        "total_tokens": 530,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 6,
+      "source_wall_ms": 84.7,
+      "source_sum_ms": 294.1,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.0,
+        "/les/line-side-stock": 22.1,
+        "/mes/station-status": 83.2,
+        "/tms/shipment": 83.1,
+        "/wms/stock": 62.7
+      },
+      "llm_ms": 1265.2,
+      "total_ms": 1350.1,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001 的需求量为 1200 件；线边可用数量为 120 件，仓库可分配数量为 380 件，净缺口为 700 件。该物料的质量状态为 released，BOM 版本为 BOM-3.2。在途数量为 300 件，EIN 状态为 in_transit，即预计到货时间为 2026-12-18T10:15:00+08:00。净缺口未计入在途数量。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 对物料 MAT-001 的需求量为 1200 件；线边可用数量为 120 件，仓库可分配数量为 380 件，净缺口为 700 件。该物料的质量状态为 released，BOM 版本为 BOM-3.2。在途数量为 300 件，EIN 状态为 in_transit，即预计到货时间为 2026-12-18T10:15:00+08:00。净缺口未计入在途数量。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 275,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 81
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 7,
+      "source_wall_ms": 85.6,
+      "source_sum_ms": 298.6,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.3,
+        "/les/line-side-stock": 23.9,
+        "/mes/station-status": 83.5,
+        "/tms/shipment": 84.0,
+        "/wms/stock": 64.0
+      },
+      "llm_ms": 1656.0,
+      "total_ms": 1741.7,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001 的需求量为 1200 件，线边可用数量为 120 件，仓库可分配数量为 380 件，二者合计 500 件，与需求相比净缺口为 700 件。另有 300 件在途，ETA 为 2026-12-18T10:15:00+08:00；即使这 300 件在途全部到货，合计也只有 800 件，仍缺 400 件。在途 ETA 来源已 10 分钟未更新，且非实时承诺；运输单尚未确认到货，因此缺口风险评为 high。质量状态为 released，BOM 版本为 BOM-3.2。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；该 ETA 非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\": \"L1\", \"station_id\": \"S03\", \"material_id\": \"MAT-001\", \"usable_line_side_qty\": 120, \"net_shortage_qty\": 700, \"risk_level\": \"high\", \"summary\": \"工位 S03 对物料 MAT-001 的需求量为 1200 件，线边可用数量为 120 件，仓库可分配数量为 380 件，二者合计 500 件，与需求相比净缺口为 700 件。另有 300 件在途，ETA 为 2026-12-18T10:15:00+08:00；即使这 300 件在途全部到货，合计也只有 800 件，仍缺 400 件。在途 ETA 来源已 10 分钟未更新，且非实时承诺；运输单尚未确认到货，因此缺口风险评为 high。质量状态为 released，BOM 版本为 BOM-3.2。\", \"unknowns\": [\"TMS 的 ETA 来源已 10 分钟未更新；该 ETA 非实时承诺\", \"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 442,
+        "total_tokens": 796,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 183
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 8,
+      "source_wall_ms": 83.9,
+      "source_sum_ms": 301.4,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.4,
+        "/les/line-side-stock": 22.9,
+        "/mes/station-status": 82.6,
+        "/tms/shipment": 82.1,
+        "/wms/stock": 71.4
+      },
+      "llm_ms": 1307.8,
+      "total_ms": 1391.8,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "L1 线 S03 工位物料 MAT-001（单位：件）需求 1200，线边可用 120，仓库可分配 380，净缺口 700。质量状态为已放行（released），BOM 版本 BOM-3.2。在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，状态在途，但 ETA 非实时承诺且到货未确认，因此到货时间与数量均不确定；当前净缺口 700 件无确定性补足来源，风险判定为 high。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"L1 线 S03 工位物料 MAT-001（单位：件）需求 1200，线边可用 120，仓库可分配 380，净缺口 700。质量状态为已放行（released），BOM 版本 BOM-3.2。在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，状态在途，但 ETA 非实时承诺且到货未确认，因此到货时间与数量均不确定；当前净缺口 700 件无确定性补足来源，风险判定为 high。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 272,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 9,
+      "source_wall_ms": 85.0,
+      "source_sum_ms": 294.4,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.6,
+        "/les/line-side-stock": 22.7,
+        "/mes/station-status": 82.9,
+        "/tms/shipment": 82.9,
+        "/wms/stock": 63.4
+      },
+      "llm_ms": 1205.4,
+      "total_ms": 1290.6,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001（单位：件）的需求为 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件，质量状态为 released，BOM 版本为 BOM-3.2。另有一笔 300 件在途，ETA 为 2026-12-18T10:15:00+08:00，状态为 in_transit。该在途信息存在不确定性（见 unknowns），并且数量也未计入净缺口，因此存在高缺口风险。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 对物料 MAT-001（单位：件）的需求为 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件，质量状态为 released，BOM 版本为 BOM-3.2。另有一笔 300 件在途，ETA 为 2026-12-18T10:15:00+08:00，状态为 in_transit。该在途信息存在不确定性（见 unknowns），并且数量也未计入净缺口，因此存在高缺口风险。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 288,
+        "total_tokens": 642,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 86
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 10,
+      "source_wall_ms": 86.3,
+      "source_sum_ms": 294.9,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.9,
+        "/les/line-side-stock": 23.2,
+        "/mes/station-status": 82.7,
+        "/tms/shipment": 82.9,
+        "/wms/stock": 63.2
+      },
+      "llm_ms": 1680.3,
+      "total_ms": 1766.8,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001（BOM-3.2，质量状态 released）需求为 1200 件，线边可用 120 件，仓库可分配 380 件；据此，确定性净缺口为 700 件，占需求的 700/1200。另有一笔在途 300 件（状态为 in_transit，ETA 为 2026-12-18T10:15:00+08:00），未计入线边可用量与仓库可分配量。缺口较大且补足依赖未确认到货的在途批次，因此风险等级判为 high。此摘要仅为证据汇总，不涉及任何写操作或审批。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；该 ETA 并非实时承诺",
+          "运输单未确认到货",
+          "在途 300 件是否计入可用量及其实际可用时点尚未确认"
+        ]
+      },
+      "raw": "{\"line_id\": \"L1\", \"station_id\": \"S03\", \"material_id\": \"MAT-001\", \"usable_line_side_qty\": 120, \"net_shortage_qty\": 700, \"risk_level\": \"high\", \"summary\": \"工位 S03 的物料 MAT-001（BOM-3.2，质量状态 released）需求为 1200 件，线边可用 120 件，仓库可分配 380 件；据此，确定性净缺口为 700 件，占需求的 700/1200。另有一笔在途 300 件（状态为 in_transit，ETA 为 2026-12-18T10:15:00+08:00），未计入线边可用量与仓库可分配量。缺口较大且补足依赖未确认到货的在途批次，因此风险等级判为 high。此摘要仅为证据汇总，不涉及任何写操作或审批。\", \"unknowns\": [\"TMS 的 ETA 来源已 10 分钟未更新；该 ETA 并非实时承诺\", \"运输单未确认到货\", \"在途 300 件是否计入可用量及其实际可用时点尚未确认\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 400,
+        "total_tokens": 754,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 11,
+      "source_wall_ms": 85.8,
+      "source_sum_ms": 296.0,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.9,
+        "/les/line-side-stock": 23.9,
+        "/mes/station-status": 82.7,
+        "/tms/shipment": 83.4,
+        "/wms/stock": 63.2
+      },
+      "llm_ms": 2268.6,
+      "total_ms": 2354.6,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "L1/S03 的 MAT-001 线边可用 120 件，净缺口 700 件；仓库可分配 380 件，在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，运输单尚未确认到货；质量状态为 released，BOM 版本为 BOM-3.2。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"L1/S03 的 MAT-001 线边可用 120 件，净缺口 700 件；仓库可分配 380 件，在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，运输单尚未确认到货；质量状态为 released，BOM 版本为 BOM-3.2。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 596,
+        "total_tokens": 950,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 432
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 12,
+      "source_wall_ms": 84.7,
+      "source_sum_ms": 314.7,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 62.0,
+        "/les/line-side-stock": 22.7,
+        "/mes/station-status": 83.0,
+        "/tms/shipment": 82.9,
+        "/wms/stock": 64.0
+      },
+      "llm_ms": 1055.2,
+      "total_ms": 1140.0,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓库可分配 380 件，净短缺 700 件。质量状态为已放行。在途 300 件，预计 2026-12-18T10:15:00+08:00 到达；ETA 来自 TMS 且已 10 分钟未更新，不是实时承诺；运输单尚未确认到货。在途数量未计入净短缺计算。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓库可分配 380 件，净短缺 700 件。质量状态为已放行。在途 300 件，预计 2026-12-18T10:15:00+08:00 到达；ETA 来自 TMS 且已 10 分钟未更新，不是实时承诺；运输单尚未确认到货。在途数量未计入净短缺计算。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 237,
+        "total_tokens": 591,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 13,
+      "source_wall_ms": 84.5,
+      "source_sum_ms": 295.0,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.1,
+        "/les/line-side-stock": 22.8,
+        "/mes/station-status": 83.1,
+        "/tms/shipment": 82.7,
+        "/wms/stock": 63.2
+      },
+      "llm_ms": 1809.0,
+      "total_ms": 1893.7,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001（BOM-3.2，质量状态 released）需求 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件。另有在途 300 件（状态 in_transit，ETA 2026-12-18T10:15:00+08:00），未计入净缺口。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001（BOM-3.2，质量状态 released）需求 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件。另有在途 300 件（状态 in_transit，ETA 2026-12-18T10:15:00+08:00），未计入净缺口。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 447,
+        "total_tokens": 801,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 279
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 14,
+      "source_wall_ms": 85.0,
+      "source_sum_ms": 294.2,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.2,
+        "/les/line-side-stock": 23.3,
+        "/mes/station-status": 82.7,
+        "/tms/shipment": 82.4,
+        "/wms/stock": 63.6
+      },
+      "llm_ms": 1396.7,
+      "total_ms": 1481.9,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001 的需求量为 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件；另有 300 件在途，但未确认到货。质量状态为 released，BOM 版本为 BOM-3.2。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；该 ETA 不是实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 对物料 MAT-001 的需求量为 1200 件；线边可用 120 件，仓库可分配 380 件，净缺口 700 件；另有 300 件在途，但未确认到货。质量状态为 released，BOM 版本为 BOM-3.2。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；该 ETA 不是实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 265,
+        "total_tokens": 619,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 109
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 15,
+      "source_wall_ms": 85.3,
+      "source_sum_ms": 316.0,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.1,
+        "/les/line-side-stock": 43.9,
+        "/mes/station-status": 82.9,
+        "/tms/shipment": 83.5,
+        "/wms/stock": 62.6
+      },
+      "llm_ms": 1067.5,
+      "total_ms": 1152.9,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "线边可用 120 件，需求 1200 件；仓库可分配 380 件，净缺口 700 件。批次质量状态为 released，BOM 版本 BOM-3.2。另在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，状态 in_transit；该 ETA 非实时承诺，不能作为已确认到货依据。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"线边可用 120 件，需求 1200 件；仓库可分配 380 件，净缺口 700 件。批次质量状态为 released，BOM 版本 BOM-3.2。另在途 300 件，ETA 为 2026-12-18T10:15:00+08:00，状态 in_transit；该 ETA 非实时承诺，不能作为已确认到货依据。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 176,
+        "total_tokens": 530,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 16,
+      "source_wall_ms": 84.9,
+      "source_sum_ms": 294.5,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.5,
+        "/les/line-side-stock": 23.1,
+        "/mes/station-status": 82.9,
+        "/tms/shipment": 82.6,
+        "/wms/stock": 63.5
+      },
+      "llm_ms": 1425.5,
+      "total_ms": 1510.6,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 线边可用 120 件，物料 MAT-001 需求 1200 件；仓库可分配 380 件后，净缺口 700 件。质量状态为 released，BOM 版本为 BOM-3.2；在途 300 件，运输单状态为 in_transit，预计 2026-12-18T10:15:00+08:00 到达。在途到货时间未确认，且 TMS 的 ETA 来源已 10 分钟未更新，不能作为实时承诺。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新，因此非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\": \"L1\", \"station_id\": \"S03\", \"material_id\": \"MAT-001\", \"usable_line_side_qty\": 120, \"net_shortage_qty\": 700, \"risk_level\": \"high\", \"summary\": \"工位 S03 线边可用 120 件，物料 MAT-001 需求 1200 件；仓库可分配 380 件后，净缺口 700 件。质量状态为 released，BOM 版本为 BOM-3.2；在途 300 件，运输单状态为 in_transit，预计 2026-12-18T10:15:00+08:00 到达。在途到货时间未确认，且 TMS 的 ETA 来源已 10 分钟未更新，不能作为实时承诺。\", \"unknowns\": [\"TMS 的 ETA 来源已 10 分钟未更新，因此非实时承诺\", \"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 294,
+        "total_tokens": 648,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 17,
+      "source_wall_ms": 85.0,
+      "source_sum_ms": 294.5,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 42.7,
+        "/les/line-side-stock": 22.9,
+        "/mes/station-status": 83.0,
+        "/tms/shipment": 83.1,
+        "/wms/stock": 62.8
+      },
+      "llm_ms": 1372.1,
+      "total_ms": 1457.3,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 线边可用 120 件，需求 1200 件，净缺口 700 件（单位：件）。质量状态为 released，BOM 版本 BOM-3.2。在途 300 件 ETA 为 2026-12-18T10:15:00+08:00，但其 ETA 来源已 10 分钟未更新且运输单未确认到货，无法作为实时承诺；仓库存量 380 件为可分配量。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 线边可用 120 件，需求 1200 件，净缺口 700 件（单位：件）。质量状态为 released，BOM 版本 BOM-3.2。在途 300 件 ETA 为 2026-12-18T10:15:00+08:00，但其 ETA 来源已 10 分钟未更新且运输单未确认到货，无法作为实时承诺；仓库存量 380 件为可分配量。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 268,
+        "total_tokens": 622,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 77
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 18,
+      "source_wall_ms": 101.0,
+      "source_sum_ms": 308.6,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 41.7,
+        "/les/line-side-stock": 22.3,
+        "/mes/station-status": 100.4,
+        "/tms/shipment": 82.2,
+        "/wms/stock": 61.9
+      },
+      "llm_ms": 1934.5,
+      "total_ms": 2035.8,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001（BOM-3.2，单位 件）的需求为 1200 件。线边可用 120 件，仓库可分配 380 件，净缺口为 700 件；质量状态为 released。另有 300 件在途，标注 ETA 为 2026-12-18T10:15:00+08:00，但运输单未确认到货。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\": \"L1\", \"station_id\": \"S03\", \"material_id\": \"MAT-001\", \"usable_line_side_qty\": 120, \"net_shortage_qty\": 700, \"risk_level\": \"high\", \"summary\": \"工位 S03 对物料 MAT-001（BOM-3.2，单位 件）的需求为 1200 件。线边可用 120 件，仓库可分配 380 件，净缺口为 700 件；质量状态为 released。另有 300 件在途，标注 ETA 为 2026-12-18T10:15:00+08:00，但运输单未确认到货。\", \"unknowns\": [\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\", \"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 309,
+        "total_tokens": 663,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 117
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 19,
+      "source_wall_ms": 86.7,
+      "source_sum_ms": 296.7,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.2,
+        "/les/line-side-stock": 23.5,
+        "/mes/station-status": 82.6,
+        "/tms/shipment": 83.4,
+        "/wms/stock": 64.0
+      },
+      "llm_ms": 1687.9,
+      "total_ms": 1774.8,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 对物料 MAT-001 的需求量为 1200 件，线边可用 120 件，仓库可分配 380 件，净缺口 700 件，占需求的较大比例。质量状态为 released，按 BOM-3.2 计算。在途 300 件的 ETA 为 2026-12-18 10:15，但运输单未确认到货，并且 TMS 的 ETA 来源已 10 分钟未更新，不是实时承诺，因此未计入可用量。综合来看，缺口高风险成立。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\": \"L1\", \"station_id\": \"S03\", \"material_id\": \"MAT-001\", \"usable_line_side_qty\": 120, \"net_shortage_qty\": 700, \"risk_level\": \"high\", \"summary\": \"工位 S03 对物料 MAT-001 的需求量为 1200 件，线边可用 120 件，仓库可分配 380 件，净缺口 700 件，占需求的较大比例。质量状态为 released，按 BOM-3.2 计算。在途 300 件的 ETA 为 2026-12-18 10:15，但运输单未确认到货，并且 TMS 的 ETA 来源已 10 分钟未更新，不是实时承诺，因此未计入可用量。综合来看，缺口高风险成立。\", \"unknowns\": [\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\", \"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 327,
+        "total_tokens": 681,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 107
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    },
+    {
+      "iteration": 20,
+      "source_wall_ms": 85.7,
+      "source_sum_ms": 297.3,
+      "source_path_ms": {
+        "/erp/bom-and-parameters": 43.2,
+        "/les/line-side-stock": 23.7,
+        "/mes/station-status": 83.4,
+        "/tms/shipment": 83.5,
+        "/wms/stock": 63.6
+      },
+      "llm_ms": 1080.7,
+      "total_ms": 1166.6,
+      "schema_valid": true,
+      "parsed": {
+        "line_id": "L1",
+        "station_id": "S03",
+        "material_id": "MAT-001",
+        "usable_line_side_qty": 120,
+        "net_shortage_qty": 700,
+        "risk_level": "high",
+        "summary": "工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓内可分配 380 件，净缺口 700 件；质量状态为 released，在途 300 件，预计 2026-12-18T10:15:00+08:00 到达，但该 ETA 来自已 10 分钟未更新的 TMS 非实时承诺，且运输单尚未确认到货，存在高缺料风险。",
+        "unknowns": [
+          "TMS 的 ETA 来源已 10 分钟未更新；非实时承诺",
+          "运输单未确认到货"
+        ]
+      },
+      "raw": "{\"line_id\":\"L1\",\"station_id\":\"S03\",\"material_id\":\"MAT-001\",\"usable_line_side_qty\":120,\"net_shortage_qty\":700,\"risk_level\":\"high\",\"summary\":\"工位 S03 的物料 MAT-001 需求 1200 件，线边可用 120 件，仓内可分配 380 件，净缺口 700 件；质量状态为 released，在途 300 件，预计 2026-12-18T10:15:00+08:00 到达，但该 ETA 来自已 10 分钟未更新的 TMS 非实时承诺，且运输单尚未确认到货，存在高缺料风险。\",\"unknowns\":[\"TMS 的 ETA 来源已 10 分钟未更新；非实时承诺\",\"运输单未确认到货\"]}",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 354,
+        "completion_tokens": 244,
+        "total_tokens": 598,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 226
+      }
+    }
+  ]
+}
