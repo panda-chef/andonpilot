@@ -59,6 +59,13 @@
 
 全部文档见 [docs/README.md](docs/README.md)。
 
+## 任务板与当前入口
+
+- [Milestones](https://github.com/panda-chef/andonpilot/milestones)：M0–M5 里程碑与日期
+- [Issues](https://github.com/panda-chef/andonpilot/issues)：初始 8 个任务，覆盖评审、学习、研究、工程与发布
+- **W1–W2 从这里开始**：[Issue #1 发现包评审与签字](https://github.com/panda-chef/andonpilot/issues/1) · [Issue #2 本周练习](https://github.com/panda-chef/andonpilot/issues/2)
+- 任务板初始化脚本（幂等，可重复执行）：[bootstrap-backlog.ps1](scripts/github/bootstrap-backlog.ps1)
+
 ## 接下来的路线（摘要）
 
 | 周次 | 时间（2027 年起为预估） | 重点 |

@@ -30,6 +30,12 @@
 | [W1–W2 学习手册](learning/week-01-02.md) | 学习目标、阅读任务、练习与自测 | Draft v0.1 |
 | [W1–W2 评审签字表](reviews/week-01-02-signoff.md) | D-01～D-08 决策、意见与待关闭项 | 待评审 |
 
+## GitHub 任务板
+
+- [Milestones M0–M5](https://github.com/panda-chef/andonpilot/milestones) · [Issues](https://github.com/panda-chef/andonpilot/issues)
+- W1–W2 入口：[Issue #1 发现包评审与签字](https://github.com/panda-chef/andonpilot/issues/1) · [Issue #2 学习练习](https://github.com/panda-chef/andonpilot/issues/2)
+- 任务板由 [bootstrap-backlog.ps1](../scripts/github/bootstrap-backlog.ps1) 幂等引导；标签、里程碑、Issue 与仓库 topics 均可用脚本回读核对。
+
 ## 证据等级标签
 
 阅读本仓库时请先看标签，不把假设当事实：
