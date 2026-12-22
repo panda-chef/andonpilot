@@ -1,15 +1,16 @@
 # 文档导航
 
-版本：v0.3（M0 已确认；W3–W4 交付物待 M1 评审） · 最后更新：2026-12-18
+版本：v0.4（M0/M1 已确认；W5 首条纵向切片已实现，待复核） · 最后更新：2026-12-22
 
 ## 阅读顺序
 
 1. 先读 [问题定义一页纸](discovery/01-problem-brief.md)，回答“我们在解决谁的什么问题”。
 2. 再读 [范围与验收口径](discovery/06-scope-and-acceptance.md)，确认 MVP 做到哪里。
 3. 看 [发现包 v0.2 变更记录](discovery/v0.2-change-record.md) 与 [M0 签字表](reviews/week-01-02-signoff.md)，确认已冻结的口径。
-4. 进入 [W3–W4 交付物](w3-w4/README.md)：模拟工厂与数据字典、手工基线、rubric、威胁模型。
-5. 想深入时读相关方、现状流程、数据系统和 AI 边界。
-6. 学习与交付节奏见 [W1–W2 学习手册](learning/week-01-02.md) 和 [12 周路线图](roadmap.md)。
+4. 进入 [W3–W4 交付物](w3-w4/README.md)：模拟工厂与数据字典、手工基线、rubric、威胁模型（M1 已确认）。
+5. 看 [W5 首条纵向切片](w5/README.md)：受理、澄清、只读取证、确定性评估、API 合同与复核入口。
+6. 想深入时读相关方、现状流程、数据系统和 AI 边界；设计与确认记录见 [ADR-0002](decisions/0002-w5-intake-evidence-store.md) 与 [M1 记录](reviews/m1-signoff.md)。
+7. 学习与交付节奏见 [W1–W2 学习手册](learning/week-01-02.md) 和 [12 周路线图](roadmap.md)。
 
 ## 文档地图
 
@@ -31,19 +32,23 @@
 | [W1–W2 学习手册](learning/week-01-02.md) | 学习目标、阅读任务、练习与自测 | Draft v0.1 |
 | [W1–W2 评审签字表](reviews/week-01-02-signoff.md) | D-01～D-08 决策、意见与待关闭项 | 已确认（M0 通过） |
 | [发现包 v0.2 变更记录](discovery/v0.2-change-record.md) | 确认口径、每周 20 小时与 Docker 说明 | Confirmed v0.2 |
+| [M1 与设计确认记录](reviews/m1-signoff.md) | 2026-12-22 确认 M1、接受 W5–W7 设计边界 | 已确认（M1 通过） |
 | [W3–W4 技术风险验证](validation/README.md) | SP-01～SP-06 的小型实验、原始结果与限制 | v0.1 |
-| [W3–W4 交付物总览](w3-w4/README.md) | 四条命令复现、退出条件证据、评审重点 | M1 待评审 |
+| [W3–W4 交付物总览](w3-w4/README.md) | 四条命令复现、退出条件证据、评审重点 | M1 已确认（2026-12-22） |
 | [合成工厂与数据字典](w3-w4/simulation-data.md) | sim-v0.1 数据结构、时间/计算口径、API 合同、17 场景 | v0.1 |
 | [手工 SOP 基线与结果](w3-w4/manual-baseline.md) | 基线方法、10 例 72 检查、计时口径与边界 | v0.1 |
 | [评测 rubric v0](w3-w4/evaluation-rubric-v0.md) | 硬门禁、红线、维度评分、逐场景判据、防作弊 | 草案待评审 |
 | [威胁模型 v0](w3-w4/threat-model-v0.md) | 资产、信任边界、威胁对照控制与验证、残余风险 | 草案待评审 |
-| [W5–W7 核心纵向切片技术设计](design/w5-w7-vertical-slice.md) | 受控 Agent 链路的组件边界、接口、审批/幂等/状态与分周验收；v0.2 已按独立评审修订 | v0.2 草案待 M1 评审 |
+| [W5–W7 核心纵向切片技术设计](design/w5-w7-vertical-slice.md) | 受控 Agent 链路的组件边界、接口、审批/幂等/状态与分周验收；v0.2 已按独立评审修订 | Accepted v0.2 |
+| [W5 首条纵向切片交付说明](w5/README.md) | 受理→澄清→六源只读取证→确定性评估；API、测试事实、限制与复核清单 | 已实现，待复核 |
+| [ADR-0002：W5 数据与证据边界](decisions/0002-w5-intake-evidence-store.md) | SQLite 不可变快照、审计链、展示裁剪、演示身份选择 | Accepted |
 
 ## GitHub 任务板
 
 - [Milestones M0–M5](https://github.com/panda-chef/andonpilot/milestones) · [Issues](https://github.com/panda-chef/andonpilot/issues)
 - W1–W2：[Issue #1 发现包评审与签字（M0 已确认并关闭）](https://github.com/panda-chef/andonpilot/issues/1) · [Issue #2 学习练习（自主练习，保持开放）](https://github.com/panda-chef/andonpilot/issues/2)
-- W3–W4 入口：本地 [W3–W4 交付物总览](w3-w4/README.md)；M1 评审任务将在本阶段 PR 合并后登记到任务板
+- W3–W4 与 W5–W7 设计：PR #10 已合并；项目负责人于 2026-12-22 确认 M1 与设计边界（[记录](reviews/m1-signoff.md)）
+- W5 首条切片：本地 [W5 交付说明](w5/README.md)；本轮提交独立 PR 供复核，W6–W7 增量尚未开始
 - 任务板由 [bootstrap-backlog.ps1](../scripts/github/bootstrap-backlog.ps1) 幂等引导；标签、里程碑、Issue 与仓库 topics 均可用脚本回读核对。
 
 ## 证据等级标签
