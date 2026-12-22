@@ -2,8 +2,8 @@
 
 > 面向汽车总装车间的**线边缺料异常响应 Agent**。一个按 FDE（Forward Deployed Engineer，前线部署工程师）工作方式推进的开源实战案例：从模糊的现场问题，走到可验证、可部署、可复盘的 AI 应用。
 
-**状态：M0 已确认（2026-12-18）· W3–W4 模拟数据与基线已实现（M1 待评审）· 下一步 W5–W7 纵向切片**
-启动日期：2026-12-18 · 许可证：MIT · 仓库：[panda-chef/andonpilot](https://github.com/panda-chef/andonpilot)
+**状态：M0 已确认（2026-12-18）· M1 已确认（2026-12-22）· W5 首条纵向切片已实现（待复核）· 下一步 W6–W7**
+启动日期：2026-12-18 · 最近更新：2026-12-22 · 许可证：MIT · 仓库：[panda-chef/andonpilot](https://github.com/panda-chef/andonpilot)
 
 ## 为什么做这个案例
 
@@ -32,7 +32,7 @@
   → 现场确认 → 关闭 → 反馈与评测用例沉淀
 ```
 
-**当前进度**：W1–W2 发现包已由项目负责人于 2026-12-18 确认 [D-01～D-08](docs/discovery/v0.2-change-record.md)（每周投入 20 小时）。W3–W4 已交付固定种子的合成工厂与模拟系统、17 条 golden 场景、可重复的 SOP 脚本基线（10 案例、72 检查全通过）、评测 rubric v0 和威胁模型 v0；技术风险预研 PR [#9](https://github.com/panda-chef/andonpilot/pull/9) 已合并。正式 Agent 业务链路、控制台与写接口尚未开始（W5–W11）；没有真实客户访谈或真实数据。
+**当前进度**：W1–W2 发现包已由项目负责人于 2026-12-18 确认 [D-01～D-08](docs/discovery/v0.2-change-record.md)（每周投入 20 小时）。W3–W4 已交付固定种子的合成工厂与模拟系统、17 条 golden 场景、可重复的 SOP 脚本基线（10 案例、72 检查全通过）、评测 rubric v0 和威胁模型 v0；项目负责人于 2026-12-22 确认 M1 与 [W5–W7 设计边界](docs/reviews/m1-signoff.md)。首个代码纵向切片 [W5](docs/w5/README.md) 已实现并验证：受理 → 澄清 → MES/LES/WMS/ERP/TMS/PLM 六源只读取证 → 确定性评估，**78 passed**。W6–W7 的方案/审批/受控写入/读回，以及控制台、RAG、Docker 部署尚未开始；没有真实客户访谈或真实生产数据。
 
 ## 范围与底线（v0.2，已确认）
 
@@ -41,18 +41,18 @@
 - **安全底线**：所有生产写操作必须经过授权人工审批；LLM 不做算术；证据必须带来源和时间戳；缺数据要明说；模型不可用时降级为只读检查清单。
 - **数据声明**：仓库只使用合成数据和模拟系统。所谓“现场访谈”是 AI 基于公开资料的角色扮演演练，不是真实调研。
 
-## 快速复现 W3–W4（约 1 分钟）
+## 快速复现（约 1 分钟）
 
-需要 Python 3.12 + uv。**W3–W4 不需要 Docker 或任何 API key。**
+需要 Python 3.12 + uv。**W3–W5 不需要 Docker 或任何 API key。**
 
 ```powershell
 uv sync --frozen
 uv run python -m andonpilot.simulation.generator --golden-out data/eval/golden-v0.jsonl
 uv run python scripts/manual_baseline.py
-uv run pytest -q -p no:cacheprovider
+uv run pytest -p no:cacheprovider
 ```
 
-固定数据 hash `b249ee08…`；预期 **61 passed**、基线 **10/10 cases、72/72 checks**。模拟 API：`uv run python -m andonpilot.simulation.mock_api` 后打开 `http://127.0.0.1:8000/docs`。完整说明与口径见 [W3–W4 交付物总览](docs/w3-w4/README.md)。
+固定数据 hash `b249ee08…`；预期 **78 passed**、基线 **10/10 cases、72/72 checks**。模拟只读系统：`uv run python -m andonpilot.simulation.mock_api` 后打开 `http://127.0.0.1:8000/docs`。W5 完整 API 用 `uv run uvicorn andonpilot.api.app:create_app --factory --port 8001` 启动，复核入口见 [W5 交付说明](docs/w5/README.md)；W3–W4 口径见 [交付物总览](docs/w3-w4/README.md)。
 
 ## 仓库导览
 
@@ -71,6 +71,7 @@ uv run pytest -q -p no:cacheprovider
 | 岗位 JD 怎么被逐项证明 | [JD 能力证据地图](docs/jd-evidence-map.md) |
 | W3 技术风险先验证了什么 | [技术验证记录（SP-01～SP-06）](docs/validation/README.md) |
 | W3–W4 模拟数据、基线和评测做到哪 | [W3–W4 交付物总览](docs/w3-w4/README.md) |
+| W5 首条切片、API 与限制 | [W5 交付说明](docs/w5/README.md) · [ADR-0002](docs/decisions/0002-w5-intake-evidence-store.md) |
 
 全部文档见 [docs/README.md](docs/README.md)。
 
@@ -79,7 +80,8 @@ uv run pytest -q -p no:cacheprovider
 - [Milestones](https://github.com/panda-chef/andonpilot/milestones)：M0–M5 里程碑与日期
 - [Issues](https://github.com/panda-chef/andonpilot/issues)：初始 8 个任务，覆盖评审、学习、研究、工程与发布
 - **M0 已确认**：[Issue #1 已关闭并留档](https://github.com/panda-chef/andonpilot/issues/1) · [Issue #2 学习练习（自主节奏）](https://github.com/panda-chef/andonpilot/issues/2)
-- **W3–W4 交付物**：[阅读与评审入口](docs/w3-w4/README.md)；M1 评审任务在本阶段 PR 合并后登记
+- **W3–W4 交付物**：[阅读入口](docs/w3-w4/README.md)；M1 已于 2026-12-22 确认（[记录](docs/reviews/m1-signoff.md)）
+- **W5 首条切片**：[复核入口](docs/w5/README.md)；独立 PR 提交后在本轮评审
 - 任务板初始化脚本（幂等，可重复执行）：[bootstrap-backlog.ps1](scripts/github/bootstrap-backlog.ps1)
 
 ## 接下来的路线（摘要）
@@ -87,8 +89,8 @@ uv run pytest -q -p no:cacheprovider
 | 周次 | 时间（2027 年起为预估） | 重点 |
 | --- | --- | --- |
 | W1–W2 ✅ | 2026-12-18（提前完成） | FDE 发现：问题、流程、数据、边界、验收；M0 已确认 |
-| W3–W4 🟡 | 12-18 → 01-14 | 模拟系统、合成数据、基线测量；已实现，待 M1 评审 |
-| W5–W7 | 01-15 → 02-04 | 核心纵向切片：受理 → 证据 → 计算 → 方案 → 审批 → 审计 |
+| W3–W4 ✅ | 12-18 → 01-14 | 模拟系统、合成数据、基线测量；M1 已确认（2026-12-22） |
+| W5–W7 🟡 | 01-15 → 02-04 | 核心纵向切片：W5 已实现受理→只读取证→确定性评估（待复核）；W6–W7 方案/审批/受控写入未开始 |
 | W8–W9 | 02-05 → 02-18 | 操作控制台、RAG、知识图谱 |
 | W10–W11 | 02-19 → 03-04 | 评测、故障注入、红队、部署 |
 | W12 | 03-05 → 03-11 | 发布、录制 Demo、技术文章、复盘 |
@@ -96,7 +98,7 @@ uv run pytest -q -p no:cacheprovider
 
 时间按从 2026-12-18 起算的 12 周排布；已确认每周投入 **20 小时**，每周一次短会对齐（时间待定），其余异步。详见 [路线图](docs/roadmap.md)。
 
-## 技术基线（W3–W4 已落地模拟与只读合同；正式 Agent 未开始）
+## 技术基线（W3–W4 已落地模拟与只读合同；W5 已落地只读 API、SQLite 与评估；W6 起接方案/审批/写路径）
 
 Python 3.12 · FastAPI · Pydantic v2 · LangGraph · PostgreSQL（开发先用 SQLite，Docker 到 W10 部署前再决定是否本机安装）· 推荐 Redis（W8 起）· React + TypeScript + Vite · pytest · DeepSeek API（默认 `deepseek-flash`，按任务选 `deepseek-v4-pro`；测试使用 fake LLM）。
 系统集成全部经过显式的适配层/模拟服务，**不直接写生产库**；密钥只放本地未跟踪 `.env`。

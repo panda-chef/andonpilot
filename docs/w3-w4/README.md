@@ -1,6 +1,6 @@
 # W3–W4：模拟现场、合成数据与手工基线
 
-- 版本：v0.1（M1 待评审） · 日期：2026-12-18
+- 版本：v0.1（M1 已于 2026-12-22 确认，见 [M1 记录](../reviews/m1-signoff.md)） · 日期：2026-12-18
 - 证据等级：**[模拟]** 合成工厂、数据、流程脚本与数值；**[决策]** 评分与安全门槛为 v0 草案，需项目负责人评审。
 - 目标读者：想复核“数据是否站得住、基线是否可重复、评测是否公平”的评审人。
 
@@ -28,7 +28,7 @@ uv run python scripts/manual_baseline.py
 uv run pytest -q -p no:cacheprovider
 ```
 
-预期：数据 SHA-256 为 `b249ee0851214d1922d45dc22be735b2a6df07ba6f25598bb2ce178899ce231c`；基线 `10/10 cases`、`72/72 checks`、`errors=0`、`omissions=0`；测试 **61 passed**（当前 Windows 上如此，耗时以本机为准）。
+预期：数据 SHA-256 为 `b249ee0851214d1922d45dc22be735b2a6df07ba6f25598bb2ce178899ce231c`；基线 `10/10 cases`、`72/72 checks`、`errors=0`、`omissions=0`；M1 确认时测试 **61 passed**，加入 [W5 切片](../w5/README.md) 后全套当前 **78 passed**（当前 Windows 上如此，耗时以本机为准）。
 
 启动模拟系统并看 OpenAPI 文档：
 
@@ -60,7 +60,7 @@ uv run python -m andonpilot.simulation.mock_api
 
 以下是 2026-12-18 在本机实际执行的观察，不是生产 SLA：
 
-- `uv run pytest -q -p no:cacheprovider`：**61 passed**。覆盖确定性生成、负控校验、边界时间、数字 oracle、只读 API、golden 自洽与基线可重复。
+- M1 确认时 `uv run pytest -q -p no:cacheprovider`：**61 passed**（加入 W5 后全套当前 **78 passed**）。覆盖确定性生成、负控校验、边界时间、数字 oracle、只读 API、golden 自洽与基线可重复。
 - 真实 uvicorn 冒烟：`/health` 返回 200；`GET /mock/mes/line-status?line_id=L2` 返回 200 且时间明确为 `2026-12-18T08:22:00+08:00`（相对 `simulated_now=08:30:00+08:00` 过期 8 分钟）；`POST /mock/wms/stock` 返回 **405**。
 - SOP 脚本基线：10 个可自动检查案例全通过，72/72 个检查通过，54 次证据 GET，0 error、0 omission。耗时只表示本机**进程内 TestClient** 的观察值（多次 CLI/进程内复跑约 0.20–0.30 s；提交报告记录 0.230 s），不含人阅读、沟通和等待。
 
