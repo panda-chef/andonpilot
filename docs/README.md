@@ -37,6 +37,7 @@
 | [手工 SOP 基线与结果](w3-w4/manual-baseline.md) | 基线方法、10 例 72 检查、计时口径与边界 | v0.1 |
 | [评测 rubric v0](w3-w4/evaluation-rubric-v0.md) | 硬门禁、红线、维度评分、逐场景判据、防作弊 | 草案待评审 |
 | [威胁模型 v0](w3-w4/threat-model-v0.md) | 资产、信任边界、威胁对照控制与验证、残余风险 | 草案待评审 |
+| [W5–W7 核心纵向切片技术设计](design/w5-w7-vertical-slice.md) | 受控 Agent 链路的组件边界、接口、审批/幂等/状态与分周验收；v0.2 已按独立评审修订 | v0.2 草案待 M1 评审 |
 
 ## GitHub 任务板
 
